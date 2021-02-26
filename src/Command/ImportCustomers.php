@@ -168,6 +168,8 @@ class ImportCustomers extends Command
         if ($groupKey) $customerData['groupKey'] = $groupKey;
 
         // search for customer email in shopware
+        if (empty($customerData['email'] ?? '')) return;
+
         $customerId = $this->shopwareApi->findCustomerIdByEmail($customerData['email']);
 
         // create or update customer in shopware
